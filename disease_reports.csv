@@ -1,0 +1,21 @@
+report_id,report_date,state,district,disease_name,cases_reported,recoveries,deaths,tests_conducted,age_group
+1001,2026-08-01,Haryana,Faridabad,Dengue,45,30,1,320,18-35
+1002,2026-08-01,Delhi,South Delhi,Dengue,78,52,2,510,36-60
+1003,2026-08-02,Haryana,Gurugram,Malaria,32,28,0,210,18-35
+1004,2026-08-02,Maharashtra,Mumbai,Dengue,140,95,3,890,18-35
+1005,2026-08-03,Haryana,Faridabad,Dengue,62,40,1,400,0-17
+1006,2026-08-04,Haryana,Faridabad,Dengue,85,55,2,450,18-35
+1007,2026-08-05,Delhi,South Delhi,Dengue,95,60,3,580,36-60
+1008,2026-08-06,Haryana,Gurugram,Malaria,40,35,0,250,18-35
+1009,2026-08-07,Karnataka,Bengaluru,Chikungunya,54,48,0,390,36-60
+1010,2026-08-08,Maharashtra,Pune,Typhoid,29,25,1,310,0-17
+1011,2026-08-09,Haryana,Faridabad,Dengue,110,72,3,600,18-35
+1012,2026-08-10,Uttar Pradesh,Noida,Viral Fever,67,60,0,420,18-35
+1013,2026-08-11,Maharashtra,Mumbai,Dengue,165,110,4,920,36-60
+1014,2026-08-12,Delhi,North Delhi,Malaria,48,41,1,340,60+
+1015,2026-08-13,Karnataka,Bengaluru,Dengue,88,65,2,510,18-35
+1016,2026-08-14,Haryana,Faridabad,Chikungunya,36,31,0,280,36-60
+1017,2026-08-15,Maharashtra,Pune,Dengue,120,84,2,700,18-35
+1018,2026-08-16,Uttar Pradesh,Noida,Typhoid,41,37,0,350,0-17
+1019,2026-08-17,Delhi,South Delhi,Dengue,105,74,3,590,60+
+1020,2026-08-18,Haryana,Gurugram,Dengue,72,50,1,430,18-35
