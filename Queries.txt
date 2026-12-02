@@ -1,0 +1,29 @@
+docker compose -f C:\disease_project\docker-compose.yml up -d
+
+docker ps
+
+docker exec -it disease_project-hive-server-1 hdfs dfs -ls /user/hadoop/disease_data/raw
+docker exec -it disease_project-hive-server-1 hdfs dfs -cat /user/hadoop/disease_data/raw/disease_reports.csv
+
+docker exec -it disease_project-hive-server-1 hive
+
+USE health_surveillance;
+SHOW TABLES;
+SHOW PARTITIONS disease_analytics_orc;
+
+A. Outbreak Hotspots & Fatality Rate:
+
+SELECT disease_name, state, district, SUM(cases_reported) AS total_cases, SUM(deaths) AS total_deaths, ROUND((SUM(deaths)/SUM(cases_reported))*100, 2) AS fatality_rate_pct FROM disease_analytics_orc GROUP BY disease_name, state, district ORDER BY total_cases DESC LIMIT 8;
+
+B. Positivity Rate & Early Warning Alerts:
+
+SELECT state, district, disease_name, SUM(cases_reported) AS total_positive, SUM(tests_conducted) AS total_tests, ROUND((SUM(cases_reported)/SUM(tests_conducted))*100, 2) AS positivity_rate, CASE WHEN (SUM(cases_reported)/SUM(tests_conducted))*100 > 15.0 THEN 'HIGH ALERT - OUTBREAK' WHEN (SUM(cases_reported)/SUM(tests_conducted))*100 BETWEEN 10.0 AND 15.0 THEN 'MODERATE WATCH' ELSE 'NORMAL' END AS alert_status FROM disease_analytics_orc GROUP BY state, district, disease_name HAVING SUM(tests_conducted) > 0 ORDER BY positivity_rate DESC LIMIT 8;
+
+C. 7-Day Moving Average (Dengue Spike Detection):
+
+SELECT state, report_date, SUM(cases_reported) AS daily_cases, ROUND(AVG(SUM(cases_reported)) OVER (PARTITION BY state ORDER BY report_date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW), 2) AS seven_day_moving_avg FROM disease_analytics_orc WHERE disease_name = 'Dengue' GROUP BY state, report_date ORDER BY state, report_date;
+
+
+EXIT;
+
+docker exec -it disease_project-hive-server-1 hive -S -e "SELECT state, district, disease_name, SUM(cases_reported) AS total_cases, ROUND((SUM(cases_reported)/SUM(tests_conducted))*100, 2) AS positivity_rate FROM health_surveillance.disease_analytics_orc GROUP BY state, district, disease_name;"
